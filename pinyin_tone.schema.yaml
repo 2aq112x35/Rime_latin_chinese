@@ -3,12 +3,12 @@
 #
 # 带调拼音 —— 输入拼音 + 声调键，输出带声调符号的汉语拼音
 #
-#   q = 一声(阴平)   w = 二声(阳平)   e = 三声(上声)   r = 四声(去声)
+#   a = 一声(阴平)   s = 二声(阳平)   d = 三声(上声)   f = 四声(去声)
 #   不加声调键 = 轻声（也可以不标调）
 #
-#   maq      -> mā          mae      -> mǎ
-#   maw      -> má          mar      -> mà
-#   nie haoe -> nǐ hǎo      lvr      -> lǜ
+#   maa      -> mā          mad      -> mǎ
+#   mas      -> má          maf      -> mà
+#   nid haod -> nǐ hǎo      lvf      -> lǜ
 #
 # 依赖：librime-lua（小狼毫 0.15 及以上、fcitx5-rime、同文等常见发行版都自带）
 
@@ -20,9 +20,9 @@ schema:
     - 吴庆鑫
   description: |
     输入汉语拼音，音节末尾加声调键，输出带声调符号的拼音。
-    q 一声（阴平）、w 二声（阳平）、e 三声（上声）、r 四声（去声）。
-    例：maq → mā，maw → má，mae → mǎ，mar → mà。
-    多音节之间用空格或单引号分隔，如 nie haoe → nǐ hǎo。
+    a 一声（阴平）、s 二声（阳平）、d 三声（上声）、f 四声（去声）。
+    例：maa → mā，mas → má，mad → mǎ，maf → mà。
+    多音节之间用空格或单引号分隔，如 nid haod → nǐ hǎo。
     不打声调键时，候选里会列出该音节的四个声调供挑选。
 
 switches:
@@ -59,7 +59,7 @@ engine:
 speller:
   alphabet: zyxwvutsrqponmlkjihgfedcba
   delimiter: " '"
-  # 不做简拼、不做模糊音：声调键 q/w/e/r 本身就是字母，任何拼写变形都会把声调键吃掉
+  # 不做简拼、不做模糊音：声调键 a/s/d/f 本身就是字母，任何拼写变形都会把声调键吃掉
 
 punctuator:
   import_preset: symbols
