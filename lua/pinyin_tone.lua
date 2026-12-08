@@ -3,20 +3,20 @@ pinyin_tone —— 带声调汉语拼音输入方案的翻译器
 （由 pinyin_tone.schema.yaml 通过 lua_translator@pinyin_tone 引用）
 
 输入：拼音音节 + 声调键（写在音节末尾）
-    q = 一声（阴平）   w = 二声（阳平）   e = 三声（上声）   r = 四声（去声）
+    a = 一声（阴平）   s = 二声（阳平）   d = 三声（上声）   f = 四声（去声）
     不加声调键 = 轻声 / 不标调
-    ü 用 v 打（lvr = lǜ，nvee = nǚ）
+    ü 用 v 打（lvf = lǜ，nvd = nǚ）
 
 输出：带声调符号的拼音；多音节之间用空格分隔
-    maq      -> mā            maw -> má
-    mae      -> mǎ            mar -> mà
-    nie'haoe -> nǐ hǎo        zhongq -> zhōng
+    maa      -> mā            mas -> má
+    mad      -> mǎ            maf -> mà
+    nid'haod -> nǐ hǎo        zhonga -> zhōng
 ]]
 
 local data = require("pinyin_tone_data")
 
 local MAXLEN = 6          -- 最长音节 zhuang / chuang / shuang = 6 字母
-local TONE_KEY = { q = 1, w = 2, e = 3, r = 4 }
+local TONE_KEY = { a = 1, s = 2, d = 3, f = 4 }
 local TONE_NAME = { [1] = "阴平", [2] = "阳平", [3] = "上声", [4] = "去声", [5] = "轻声" }
 
 -- 拼式里 v 代表 ü，所以这里也给 v 准备一套带调字符
