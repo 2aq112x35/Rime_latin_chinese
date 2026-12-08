@@ -3,29 +3,29 @@
 输入拼音，音节末尾按一下声调键，直接上屏**带声调符号的汉语拼音**。
 
 ```
-maq  →  mā        maw  →  má        mae  →  mǎ        mar  →  mà
-nie'haoe  →  nǐ hǎo         hanr'yue  →  hàn yǔ
-lvr  →  lǜ                  zhongq  →  zhōng
+maa  →  mā        mas  →  má        mad  →  mǎ        maf  →  mà
+nid'haod  →  nǐ hǎo         hanf'yud  →  hàn yǔ
+lvf  →  lǜ                  zhonga  →  zhōng
 ```
 
 ## 声调键
 
 | 键 | 声调 | 例 |
 |---|---|---|
-| `q` | 一声（阴平） | `maq` → mā |
-| `w` | 二声（阳平） | `maw` → má |
-| `e` | 三声（上声） | `mae` → mǎ |
-| `r` | 四声（去声） | `mar` → mà |
+| `a` | 一声（阴平） | `maa` → mā |
+| `s` | 二声（阳平） | `mas` → má |
+| `d` | 三声（上声） | `mad` → mǎ |
+| `f` | 四声（去声） | `maf` → mà |
 | 不打 | 轻声 / 不标调 | `ma` → ma |
 
-ü 用 `v` 打：`lvr` → lǜ，`nve` → nǚ，`lver` → lüè。
+ü 用 `v` 打：`lvf` → lǜ，`nvd` → nǚ，`lvef` → lüè。
 
 ## 用法
 
 - **单音节**：`maq` → 候选第一项就是 mā，空格上屏。
 - **多音节**：用单引号 `'` 分隔（空格是上屏键，不能当分隔符用）：
-  `nie'haoe` → nǐ hǎo，一次性上屏，中间的空格已经带好。
-  不加分隔符也能切（`niehaoe` → nǐ hǎo），但遇到 `guwen` 这类会有歧义，见下文。
+  `nid'haod` → nǐ hǎo，一次性上屏，中间的空格已经带好。
+  不加分隔符也能切（`nidhaod` → nǐ hǎo），分隔符一般在有歧义时使用。
 - **候选菜单**：
   1. 带声调写法（注释里给数字调，如 `ni3 hao3`）
   2. 数字调写法（`ni3 hao3`，录入数据、查表时方便）
@@ -97,14 +97,10 @@ hanyulading\
 - 标调位置按《汉语拼音方案》：有 a 标 a，没 a 有 o 标 o，没 o 有 e 标 e；`iu` 标在 u 上（liù），`ui` 标在 i 上（guì）；剩下只有一个元音就标它。
 - 切分用动态规划，打分优先级：**拼不通的字符最少 → 不抢下一个音节的首字母 → 尽量读出声调键 → 音节数最少**。
 
-## 已知限制（都是声调键占用了普通字母导致的老问题）
-
-1. **多音节请用 `'` 分隔**。空格在 Rime 里是上屏键，不能当音节分隔符。
-2. **连续输入有歧义**。`guwen` 会被读成 `gú en` 还是 `gu wén`？方案里的规则是「不抢下一个音节的首字母」，所以给 `gu wen`；`qiangq` 这类则正常读成 `qiāng`。真要精确就加 `'`：`guq'wenw` → `gū wén`。
-3. **儿化的 `r` 和四声键冲突**：`huar` 会被当成 `huà`。儿化目前请写成 `hua'er` 那种形式（这个方案里 `hua'er` 的 `er` 是独立音节，可以打 `hua'erw` 之类），或者干脆不打声调。
-4. 输入栏（preedit）里显示的仍是 `maq` 这种原始字母，带调结果在候选和「预览」里；上屏后才是 mā。
-5. 需要 **librime-lua**：小狼毫 0.15+、fcitx5-rime、同文等主流发行版都自带；纯 librime 裸编译的环境需要自己装 lua 插件。
-6. 这个方案只输出拼音，不输出汉字。要打汉字请切回朙月拼音。
+## 注意
+1. 输入栏（preedit）里显示的仍是 `maa` 这种原始字母，带调结果在候选和「预览」里；上屏后才是 mā。
+2. 需要 **librime-lua**：小狼毫 0.15+、fcitx5-rime、同文等主流发行版都自带；纯 librime 裸编译的环境需要自己装 lua 插件。
+3. 这个方案只输出拼音，不输出汉字。要打汉字请切回朙月拼音。
 
 ## 维护
 
@@ -119,7 +115,7 @@ python tools\selftest.py
 python tools\verify_all.py
 
 # 手动按键试验，看每一步的候选
-python tools\rime_test.py --schema=pinyin_tone maq "nie'haoe"
+python tools\rime_test.py --schema=pinyin_tone maa "nid'haod"
 ```
 
 测试台的原理：用 ctypes 直接调用 `rime.dll` 的 C API，在 `%项目%\.test` 这个临时用户目录里部署方案，模拟按键、读候选，不需要打开输入法面板，也不碰你真实的 Rime 配置。
@@ -128,5 +124,5 @@ python tools\rime_test.py --schema=pinyin_tone maq "nie'haoe"
 
 改两个地方的一处即可（数据不用动）：
 
-- `lua/pinyin_tone.lua` 里的 `TONE_KEY = { q = 1, w = 2, e = 3, r = 4 }`
+- `lua/pinyin_tone.lua` 里的 `TONE_KEY = { a = 1, s = 2, d = 3, f = 4 }`
 - 若还想要数字键，需同时在 `pinyin_tone.schema.yaml` 的 `speller/alphabet` 里加上 `1234`，但那样数字就不能直接打出来了。
